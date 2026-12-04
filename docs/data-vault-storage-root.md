@@ -154,6 +154,13 @@ The process is as follows:
    export.
 4. Retrieve the DVE from the content of each object version. The packaging format then determines how to extract the files and their dataset-relative filepaths.
 
+### Purged objects and `changelog.txt`
+
+Objects are normally never removed from a DVSR. In exceptional cases, for example when a dataset contains personal data that must be deleted by law, an
+object is *purged*: it is removed completely, from every layer. Each purge is recorded in the file `changelog.txt` in the root of the storage root, with
+the date and time, the object identifier and the reason. An object that was purged may have been stored again later under the same identifier; its
+history then starts again at version 1. The `changelog.txt` file is not part of any OCFL object.
+
 [bag]: {{ bagit_specs }}
 [Oxford Common File Layout]: {{ ocfl_url }}
 
@@ -175,6 +182,11 @@ DMFTAR archives. This utility is the interface to the tape storage system.
     Even without the `dmftar` utility, it is possible to restore the OCFL repository, as long as the layers are extracted in the correct order. A DMFTAR archive 
     is just a lightweight wrapper around a TAR archive, implemented as a directory containing batches of (possibly multi-volume) TAR files along with index 
     files and a checksum file.
+
+!!! note "Padding file"
+
+    Because of the minimum file size, the archive of a layer whose content is smaller than 1GB contains a file `__PADDING__` in its root, with a short
+    explanation followed by NUL bytes. It is not part of the OCFL repository; delete it after extracting the layers.
 
 [dans-layer-store-lib]: dans-libraries.md#dans-layer-store-lib
 [Data Archive]: {{ data_archive }}
