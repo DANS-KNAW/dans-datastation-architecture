@@ -41,6 +41,23 @@ Dependency Management
 Dependency management of Java projects is done with Maven. Projects should inherit from `dd-parent`. The first thing that most projects will include is
 `io.dropwizard:dropwizard-core`.
 
+Versioning
+----------
+
+Modules are versioned according to [Semantic Versioning]{:target=_blank}. A microservice, its `-api` module (OpenAPI specification) and its `-cli` module
+(command-line client) form a group, for example `dd-data-vault`, `dd-data-vault-api` and `dd-data-vault-cli`. Within a group the following rules apply:
+
+* All modules in the group have the same major version.
+* The minor and patch versions are independent: each module raises them when it needs to, without forcing a release of the other modules.
+* A breaking change in any module of the group raises the major version of all modules in the group, also of the modules that have no changes of their own.
+* Avoid breaking changes in the CLI until a new major version of the API or the service is released anyway, and release them together with it.
+* If there is no CLI, the rules apply to the service and its API.
+* If the service is maintained outside DANS (e.g., the GMH service), the rules apply to the API and the CLI. The version of the external service does not
+  count.
+
+As a result, a CLI works with a service of the same major version, provided the service has at least the minor version that introduced the endpoints the CLI
+uses.
+
 Testing
 -------
 
@@ -78,3 +95,5 @@ the JavaDocs, so that you can make full use of the extended Markdown support of 
 [dans-dev-scripts]: {{ dans_dev_scripts_repo }}
 
 [Lombok]: https://projectlombok.org/
+
+[Semantic Versioning]: https://semver.org/
